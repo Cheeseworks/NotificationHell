@@ -78,7 +78,7 @@ std::span<const Notif::Button> Notif::getButtons() const noexcept {
 
 Result<const Sender*> NotifManager::getRandomSender() const noexcept {
     if (m_senders.empty()) return Err("No notification senders found");
-    return Ok(&m_senders[cw::rng::get(m_senders.size())]);
+    return Ok(&m_senders[cw::rng::get(m_senders.size() - 1)]);
 }
 
 void NotifManager::add(Notif notif) {
@@ -94,7 +94,7 @@ Result<const Notif*> NotifManager::getRandom() noexcept {
     if (m_notifs.empty()) return Err("No notifications found");
 
     auto it = m_notifs.begin();
-    std::advance(it, cw::rng::get(m_notifs.size()));
+    std::advance(it, cw::rng::get(m_notifs.size() - 1));
 
     auto senderRes = getRandomSender();
     if (senderRes.isErr()) return senderRes.asErr();
