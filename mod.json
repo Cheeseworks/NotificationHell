@@ -42,6 +42,10 @@
         ]
     },
     "settings": {
+        "kofi": {
+            "type": "custom:kofi",
+            "name": " "
+        },
         "always-on": {
             "type": "bool",
             "name": "Always On",

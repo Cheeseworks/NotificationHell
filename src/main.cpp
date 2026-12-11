@@ -1,5 +1,10 @@
 #include <cw.h>
 
+#include <rhatt/prelude.h>
+
+#include <Geode/loader/Mod.hpp>
+
+using namespace geode::prelude;
 using namespace cw::notifs;
 
 // yeah big ass source file
@@ -356,4 +361,8 @@ $on_mod(Loaded) {
                 )
         );
     };
+}
+
+$on_mod(Loaded) {
+    (void)Mod::get()->registerCustomSettingType("kofi", &cw::KofiSettingV3::parse);
 }
