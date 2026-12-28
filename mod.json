@@ -44,8 +44,7 @@
     },
     "settings": {
         "kofi": {
-            "type": "custom:kofi",
-            "name": " "
+            "type": "custom:kofi"
         },
         "always-on": {
             "type": "bool",
