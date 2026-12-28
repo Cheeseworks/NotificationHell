@@ -24,7 +24,7 @@ bool NotifNode::init(Notif const* notif, bool withBtns) {
     notifMsg->setAnchorPoint({ 0.0f, 1.0f });
     notifMsg->setZOrder(9);
 
-    setContentHeight(std::max(getContentHeight() + notifMsg->getScaledContentHeight(), withBtns ? 90.0f : 75.0f));
+    setContentHeight(std::max(getContentHeight() + notifMsg->getScaledContentHeight(), withBtns ? 92.5f : 82.5f));
 
     if (withBtns) {
         m_maxTime = cw::rng::get(25.0f, 12.5f);
