@@ -3,13 +3,15 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(NotificationHell VERSION 1.1.2)
+project(NotificationHell VERSION 1.1.3)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/geode-deps/cubicstudios.horriblemenu)
 target_include_directories(${PROJECT_NAME} PRIVATE src include)
+
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/geode-deps/cheeseworks.api)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/geode-deps/cubicstudios.horriblemenu)
 
 if(NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Unable to find Geode SDK! Please define the GEODE_SDK environment variable to point to Geode.")
@@ -27,5 +29,4 @@ if(CW_TESTING)
 endif()
 
 CPMAddPackage("gh:dankmeme01/cue#main")
-CPMAddPackage("gh:Cheeseworks/rhatts-geode-sillies#main")
-target_link_libraries(${PROJECT_NAME} cue rhatt)
+target_link_libraries(${PROJECT_NAME} cue)
